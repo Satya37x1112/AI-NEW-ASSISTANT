@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>April - AI Assistant</title>
+    <link rel="stylesheet" href="c.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Hello, I'm April!</h1>
+        <input type="text" id="query" placeholder="Ask me something...">
+        <button onclick="sendQuery()">Search</button>
+        <button onclick="speakText()">Speak</button>
+    </div>
+
+    <script>
+        function sendQuery() {
+            const query = document.getElementById('query').value;
+            fetch('/google', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({query})
+            });
+        }
+
+        function speakText() {
+            const text = document.getElementById('query').value;
+            fetch('/speak', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({text})
+            });
+        }
+    </script>
+</body>
+</html>
