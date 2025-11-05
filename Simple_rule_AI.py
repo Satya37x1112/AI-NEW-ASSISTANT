@@ -1,8 +1,3 @@
-"""
-Simple Rule-Based AI Chatbot
-A basic conversational AI that uses pattern matching and predefined rules
-"""
-
 import re
 import random
 from datetime import datetime
